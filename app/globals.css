@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── "IA sin humo" — tema claro Kairos ───────────────────────────
+ * Capa 1 (fondo de página): crema neutro estilo Anthropic courses (#FAF9F5)
+ * Capa 2 (paneles/cards): blanco puro
+ * Acento único: naranja/ámbar (#D97706) para CTAs
+ * Tinta: navy (#0B0F1A)
+ * Variables en formato "R G B" para soportar el modificador de opacidad (bg-primary/90).
+ */
+:root {
+  --background: 250 249 245; /* #FAF9F5 crema neutro */
+  --foreground: 11 15 26; /* #0B0F1A navy */
+
+  --card: 255 255 255;
+  --card-foreground: 11 15 26;
+
+  --popover: 255 255 255;
+  --popover-foreground: 11 15 26;
+
+  --primary: 180 83 9; /* #B45309 ámbar oscuro — 4.5:1 sobre crema y blanco-sobre-ámbar (WCAG AA) */
+  --primary-foreground: 255 255 255;
+
+  --secondary: 245 158 11; /* #F59E0B ámbar claro */
+  --secondary-foreground: 11 15 26;
+
+  --muted: 240 237 230;
+  --muted-foreground: 100 110 125;
+
+  --accent: 250 237 220;
+  --accent-foreground: 11 15 26;
+
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+
+  --border: 226 220 207;
+  --input: 226 220 207;
+  --ring: 180 83 9;
+
+  --radius: 0.75rem;
+
+  /* Acento por lección (R G B). Se sobrescribe inline por lección; default = marca. */
+  --lesson-accent: 180 83 9;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+}
+
+/* ── Cards de sección del lector ──────────────────────────────────────
+ * El plugin rehype (`lib/rehype-lesson-sections.ts`) envuelve cada `## `
+ * en <section class="lesson-section" id="…">. Mismo shell que CourseCard
+ * (rounded-2xl + borde + sombra) con un marcador de acento en el título,
+ * para que las secciones combinen con las tarjetas de curso. */
+.lesson-section {
+  background-color: rgb(var(--card));
+  border: 1px solid rgb(var(--border));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgb(11 15 26 / 0.05);
+}
+.lesson-section + .lesson-section {
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+  .lesson-section {
+    padding: 2rem;
+  }
+}
+
+/* Marcador de acento en el encabezado de cada sección (eco del label de CourseCard). */
+.lesson-section > :first-child {
+  position: relative;
+  margin-top: 0;
+  padding-left: 0.875rem;
+}
+.lesson-section > :first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 4px;
+  border-radius: 9999px;
+  background-color: rgb(var(--lesson-accent));
+}
+
+/* Fondo decorativo del landing: 3 blobs suaves de acento sobre el crema. */
+.landing-aura {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 88% -8%, rgb(180 83 9 / 0.1), transparent 60%),
+    radial-gradient(34rem 28rem at 2% 12%, rgb(13 148 136 / 0.09), transparent 60%),
+    radial-gradient(40rem 32rem at 50% 112%, rgb(124 58 237 / 0.07), transparent 60%);
+}
+
+/* ── Rediseño v2 ──────────────────────────────────────────────────── */
+
+/* Scroll suave para los anclas del nav; offset para que la barra sticky no tape. */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Imágenes pixel-art: escalar sin desenfoque. */
+.pixelated {
+  image-rendering: pixelated;
+}
+

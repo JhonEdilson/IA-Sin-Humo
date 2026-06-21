@@ -1,0 +1,885 @@
+<!DOCTYPE html><!--[if IE 8]> <html class="no-js lt-ie9" lang="en-US" > <![endif]--><!--[if gt IE 8]><!-->
+<html class="js no-htmlimports no-flash sizes no-proximity transferables adownload no-ambientlight no-applicationcache audio audioloop webaudio no-batteryapi no-battery-api no-lowbattery blobconstructor blob-constructor canvas canvasblending todataurljpeg todataurlpng todataurlwebp canvaswinding canvastext contenteditable no-contextmenu cookies cors customelements crypto getrandomvalues cssall cssanimations appearance backdropfilter backgroundblendmode backgroundcliptext bgpositionshorthand bgpositionxy bgrepeatround bgrepeatspace backgroundsize bgsizecover borderimage borderradius boxshadow boxsizing csscalc checked csschunit csscolumns csscolumns-width csscolumns-span csscolumns-fill csscolumns-gap csscolumns-rule csscolumns-rulecolor csscolumns-rulestyle csscolumns-rulewidth csscolumns-breakbefore csscolumns-breakafter csscolumns-breakinside no-cssgridlegacy cssgrid cubicbezierrange no-displayrunin no-display-runin displaytable display-table ellipsis cssescape cssexunit supports cssfilters flexbox flexboxlegacy no-flexboxtweener flexwrap fontface generatedcontent cssgradients no-hairline hsla cssinvalid lastchild cssmask mediaqueries multiplebgs nthchild objectfit object-fit opacity no-overflowscrolling csspointerevents csspositionsticky csspseudoanimations csstransitions no-csspseudotransitions cssreflections no-regions cssremunit cssresize rgba cssscrollbar scrollsnappoints shapes siblinggeneral subpixelfont target textalignlast textshadow csstransforms csstransformslevel2 csstransforms3d preserve3d userselect cssvalid cssvhunit cssvmaxunit cssvminunit cssvwunit willchange no-wrapflow customprotocolhandler customevent no-dart dataview classlist no-createelementattrs no-createelement-attrs dataset documentfragment hidden no-microdata mutationobserver passiveeventlisteners bdi datalistelem details outputelem picture progressbar meter ruby template no-time texttrackapi track unknownelements emoji es5array es5date es5function es5object strictmode es5string json es5syntax es5undefined es5 es6array es6collections no-contains generators es6math es6number es6object promises es6string devicemotion deviceorientation oninput eventlistener filereader filesystem no-capture fileinput fileinputdirectory formattribute formvalidation no-localizednumber placeholder no-requestautocomplete fullscreen gamepads geolocation hashchange no-hiddenscroll history no-ie8compat sandbox no-seamless srcdoc imgcrossorigin srcset inputformaction input-formaction inputformenctype input-formenctype inputformmethod no-inputformtarget no-input-formtarget inputsearchevent intl ligatures olreversed mathml no-hovermq pointermq messagechannel beacon no-lowbandwidth eventsource fetch xhrresponsetype xhrresponsetypearraybuffer xhrresponsetypeblob xhrresponsetypedocument xhrresponsetypejson xhrresponsetypetext xhr2 notification pagevisibility performance pointerevents pointerlock postmessage queryselector quotamanagement requestanimationframe raf scriptasync scriptdefer serviceworker speechrecognition speechsynthesis localstorage sessionstorage no-websqldatabase no-stylescoped svg svgasimg svgclippaths svgfilters svgforeignobject inlinesvg smil templatestrings textareamaxlength no-touchevents typedarrays unicode unicoderange bloburls urlparser urlsearchparams no-userdata vibrate video videocrossorigin videoloop videopreload no-vml no-webintents webanimations webgl peerconnection datachannel getusermedia websockets websocketsbinary no-framed sharedworkers webworkers no-xdomainrequest exiforientation apng webp webpalpha webpanimation webplossless no-jpeg2000 no-jpegxr webp-alpha webp-animation webp-lossless datauri audiopreload blobworkers dataworkers indexeddb no-csshyphens softhyphens softhyphensfind" lang="en-US" style=""><!--<![endif]-->
+
+<body class="v1 sj-page-catalog sj-page-catalog-root  sj-nested-header-links sj-nested-footer-links  sj-federated-search" style=""><video src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAAAs1tZGF0AAACrgYF//+q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE0OCByMjYwMSBhMGNkN2QzIC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAxNSAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTMgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDExMyBtZT1oZXggc3VibWU9NyBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MSA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tMiB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MSBiX2JpYXM9MCBkaXJlY3Q9MSB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTI1MCBrZXlpbnRfbWluPTEwIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAD2WIhAA3//728P4FNjuZQQAAAu5tb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAAPoAAAAZAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACGHRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAEAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAgAAAAIAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAAGQAAAAAAAEAAAAAAZBtZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAACgAAAAEAFXEAAAAAAAtaGRscgAAAAAAAAAAdmlkZQAAAAAAAAAAAAAAAFZpZGVvSGFuZGxlcgAAAAE7bWluZgAAABR2bWhkAAAAAQAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAAA+3N0YmwAAACXc3RzZAAAAAAAAAABAAAAh2F2YzEAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAgACAEgAAABIAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY//8AAAAxYXZjQwFkAAr/4QAYZ2QACqzZX4iIhAAAAwAEAAADAFA8SJZYAQAGaOvjyyLAAAAAGHN0dHMAAAAAAAAAAQAAAAEAAAQAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAABAAAAAQAAABRzdHN6AAAAAAAAAsUAAAABAAAAFHN0Y28AAAAAAAAAAQAAADAAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjU2LjQwLjEwMQ==" autoplay="" style="display: none;" data-playback-rate-setup="true"></video>
+
+
+
+    <div id="main-container" class="storefront search-location-hidden          no-tags          no-catalog-filters" data-tags="" data-catalog-page="">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div id="header-mobile-dropdown">
+
+
+
+
+
+            <a class="header-link focus-link-v2" href="https://www.anthropic.com/learn" target="_self">
+                Anthropic Academy
+            </a>
+
+
+
+            <a class="header-link focus-link-v2" href="https://anthropic.skilljar.com/" target="_self">
+                Courses
+            </a>
+
+
+
+
+
+
+
+
+            <a class="header-link login-link sj-text-sign-in focus-link-v2" href="https://anthropic.skilljar.com/auth/login?next=%2F" rel="nofollow">
+                <span>Sign In</span>
+            </a>
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div id="skilljar-content" class="grey-bg-d05 white-bg-v2 reveal">
+
+            <div class="top-row sj-courseboxes-v2 list-view ">
+                <div id="catalog-search-info" class="vertical-center-wrapper">
+                    <a class="catalog-search-info-header-results vertical-center-wrapper vertical-center-element">
+                        <i class="fa fa-times-circle vertical-center-element" aria-hidden="true"></i>
+                        <span class="catalog-search-info-header-number-results vertical-center-element sj-text-catalog-search-info-header-number-results"><span>Searching...</span></span>
+                    </a>
+
+                    <span id="catalog-search-live-region" class="sr-only" aria-live="polite"></span>
+
+                    <div class="tile-counter-container vertical-center-element">
+
+                        <a id="filter_type_-p" class="filter-option-type checked filter-option focus-link-v2" data-type="-p" tabindex="0" aria-pressed="true">
+                            <span class="fa-stack">
+                                <i class="fa fa-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="link-color fa fa-check-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="fa fa-circle-o fa-stack-1x" aria-hidden="true"></i>
+                            </span>
+
+
+                            <span class="filter-name"><span class="sj-text-filter-plans"><span>Plans</span></span> <span class="filter-counter"></span></span>
+
+
+                        </a>
+
+
+                        <a id="filter_type_-x" class="filter-option-type checked filter-option focus-link-v2" data-type="-x" tabindex="0" aria-pressed="true">
+                            <span class="fa-stack">
+                                <i class="fa fa-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="link-color fa fa-check-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="fa fa-circle-o fa-stack-1x" aria-hidden="true"></i>
+                            </span>
+
+
+                            <span class="filter-name"><span class="sj-text-filter-paths"><span>Paths</span></span> <span class="filter-counter"></span></span>
+
+
+                        </a>
+
+
+                        <a id="filter_type_-c" class="filter-option-type checked filter-option focus-link-v2" data-type="-c" tabindex="0" aria-pressed="true">
+                            <span class="fa-stack">
+                                <i class="fa fa-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="link-color fa fa-check-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="fa fa-circle-o fa-stack-1x" aria-hidden="true"></i>
+                            </span>
+
+
+                            <span class="filter-name"><span class="sj-text-filter-courses"><span>Courses</span></span> <span class="filter-counter"></span></span>
+
+
+                        </a>
+
+
+                        <a id="filter_type_-l" class="filter-option-type checked filter-option focus-link-v2" data-type="-l" tabindex="0" aria-pressed="true">
+                            <span class="fa-stack">
+                                <i class="fa fa-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="link-color fa fa-check-circle fa-stack-1x" aria-hidden="true"></i>
+                                <i class="fa fa-circle-o fa-stack-1x" aria-hidden="true"></i>
+                            </span>
+
+
+                            <span class="filter-name"><span class="sj-text-filter-lessons"><span>Lessons</span></span> <span class="filter-counter"></span></span>
+
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <div class="show-all-courses-wrapper ">
+                        <a id="show-all-courses" class="catalog-search-reset button small sj-text-search-reset"><span>Reset</span></a>
+                    </div>
+
+
+                </div>
+
+                <div class="row">
+                    <div id="messages" class="small-11 small-centered columns">
+
+                    </div>
+                </div>
+
+
+                <div class="catalog-center-width one-col-full">
+                    <div class="catalog-header">
+                        <h1>Anthropic courses</h1>
+                    </div>
+                </div>
+
+                <div id="catalog-content" class="catalog-center-width">
+
+                    <div id="catalog-courses" class="course-listing"><a href="https://anthropic.skilljar.com/claude-101" title="Claude 101" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="0" data-oid="196eerrfd7ixv" data-coid="22npsux5ldfq0" data-course="claude-101" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/22npsux5ldfq0/promo-image.1765477665.png" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/22npsux5ldfq0/promo-image.1765477665.png" aria-hidden="true" class="initial loaded" data-was-processed="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude 101
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn how to use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning on other topics.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-code-101" title="Claude Code 101" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="1" data-oid="y3x1lcakes0j" data-coid="tk9do23ky8ac" data-course="claude-code-101" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/tk9do23ky8ac/promo-image.1775691139.png" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/tk9do23ky8ac/promo-image.1775691139.png" aria-hidden="true" class="initial loaded" data-was-processed="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude Code 101
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn how to use Claude Code effectively in your daily development workflow.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-platform-101" title="Claude Platform 101" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="2" data-oid="si4yc6xla6ju" data-coid="3mfcu3yjam1vq" data-course="claude-platform-101" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3mfcu3yjam1vq/promo-image.1781046697.png" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3mfcu3yjam1vq/promo-image.1781046697.png" aria-hidden="true" class="initial loaded" data-was-processed="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude Platform 101
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course teaches developers to build on the Claude Developer Platform from the ground up, whether you've made a few API calls or have only used Claude through a chat window.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/introduction-to-claude-cowork" title="Introduction to Claude Cowork" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="3" data-oid="f47ytlftvz8z" data-coid="okcui6s1t0" data-course="introduction-to-claude-cowork" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/okcui6s1t0/promo-image.1774043796.png" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/okcui6s1t0/promo-image.1774043796.png" aria-hidden="true" class="initial loaded" data-was-processed="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Introduction to Claude Cowork
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn to work alongside Claude on your real files and projects. This hands-on course covers the Cowork task loop, plugins and skills, file and research workflows, and how to steer multi-step work responsibly — so you're productive in your first week.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-code-in-action" title="Claude Code in Action" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="4" data-oid="1ylsvrzjdwl86" data-coid="3n2veylcj0hl" data-course="claude-code-in-action" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3n2veylcj0hl/promo-image.1750989653.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude Code in Action
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Integrate Claude Code into your development workflow
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" title="AI Fluency: Framework &amp; Foundations" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="5" data-oid="3gyr99bvbs6cs" data-coid="17owe4fx9adox" data-course="ai-fluency-framework-foundations" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/17owe4fx9adox/promo-image.1753132690.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Fluency: Framework &amp; Foundations
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn to collaborate with AI systems effectively, efficiently, ethically, and safely
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api" title="Building with the Claude API" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="6" data-oid="338y0cdn1ivc3" data-coid="ca6k4fml7abo" data-course="claude-with-the-anthropic-api" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/ca6k4fml7abo/promo-image.1749602028.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Building with the Claude API
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" title="Introduction to Model Context Protocol" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="7" data-oid="3ep4q1d5v7hue" data-coid="47ajyxsragmw" data-course="introduction-to-model-context-protocol" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/47ajyxsragmw/promo-image.1750170896.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Introduction to Model Context Protocol
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-fluency-for-educators" title="AI Fluency for educators" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="8" data-oid="3hnpwx8d4az4y" data-coid="f6as998uhezb" data-course="ai-fluency-for-educators" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/f6as998uhezb/promo-image.1755450461.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Fluency for educators
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course empowers faculty, instructional designers, and educational leaders to apply AI Fluency into their own teaching practice and institutional strategy.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-fluency-for-students" title="AI Fluency for students" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="9" data-oid="3j3jd8xdnpp94" data-coid="1yao8gc9rmfcz" data-course="ai-fluency-for-students" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/1yao8gc9rmfcz/promo-image.1755462036.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Fluency for students
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course empowers students to develop AI Fluency skills that enhance learning, career planning, and academic success through responsible AI collaboration.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/model-context-protocol-advanced-topics" title="Model Context Protocol: Advanced Topics" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="10" data-oid="1ofs8qdfctxqp" data-coid="322b89z3mttch" data-course="model-context-protocol-advanced-topics" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/322b89z3mttch/promo-image.1749756672.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Model Context Protocol: Advanced Topics
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Discover advanced Model Context Protocol implementation patterns including sampling, notifications, file system access, and transport mechanisms for production MCP server development.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-in-amazon-bedrock" title="Claude with Amazon Bedrock" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="11" data-oid="1rr2v7ii2ts1q" data-coid="3i2kpf9wzkzfs" data-course="claude-in-amazon-bedrock" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3i2kpf9wzkzfs/promo-image.1749602244.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude with Amazon Bedrock
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                As part of an accreditation program created for AWS, Anthropic launched a first-of-its-kind training for AWS employees. Here's the full course so you can follow along.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/claude-with-google-vertex" title="Claude with Google Cloud's Vertex AI" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="12" data-oid="27qd2s5mmsnzm" data-coid="1k0qj1i9wgzt" data-course="claude-with-google-vertex" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/1k0qj1i9wgzt/promo-image.1749602236.svg" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Claude with Google Cloud's Vertex AI
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This comprehensive course covers the full spectrum of working with Anthropic models through Google Cloud's Vertex AI.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/teaching-ai-fluency" title="Teaching AI Fluency" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="13" data-oid="1z1ggntgogc6y" data-coid="zjx5xtwwhlir" data-course="teaching-ai-fluency" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/zjx5xtwwhlir/promo-image.1755713683.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Teaching AI Fluency
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course empowers academic faculty, instructional designers, and others to teach and assess AI Fluency in instructor-led settings.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-fluency-for-nonprofits" title="AI Fluency for nonprofits" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="14" data-oid="2qv34d09tdzk" data-coid="37f6rpi1f0h0" data-course="ai-fluency-for-nonprofits" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/37f6rpi1f0h0/promo-image.1764610752.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Fluency for nonprofits
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course empowers nonprofit professionals to develop AI fluency in order to increase organizational impact and efficiency while staying true to their mission and values.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/introduction-to-agent-skills" title="Introduction to agent skills" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="15" data-oid="lczzcndyyoct" data-coid="377fuwy2g2o8k" data-course="introduction-to-agent-skills" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/377fuwy2g2o8k/promo-image.1771548391.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Introduction to agent skills
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn how to build, configure, and share Skills in Claude Code — reusable markdown instructions that Claude automatically applies to the right tasks at the right time. This course takes you from creating your first Skill to distributing them across teams and troubleshooting common issues.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/introduction-to-subagents" title="Introduction to subagents" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="16" data-oid="3h0rqpiust8ut" data-coid="305ppx2mtvlia" data-course="introduction-to-subagents" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/29ca5gm6s4sjq/promo-image.1773975400.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                Introduction to subagents
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                Learn how to use and create sub-agents in Claude Code to manage context, delegate tasks, and build specialized workflows that keep your main conversation clean and focused.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-capabilities-and-limitations" title="AI Capabilities and Limitations" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="17" data-oid="3g5wgfrtrwkta" data-coid="3oa2jr8dqiak3" data-course="ai-capabilities-and-limitations" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3oa2jr8dqiak3/promo-image.1774633565.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Capabilities and Limitations
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                An introductory course about how AI works
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a><a href="https://anthropic.skilljar.com/ai-fluency-for-small-businesses" title="AI Fluency for Small Businesses" class="coursebox-container course theme-color-border-hover theme-no-hover" data-type="-c" data-tags="" data-order="18" data-oid="2os3bkdz2qhsf" data-coid="1gy5y0etiszxh" data-course="ai-fluency-for-small-businesses" data-course-status="unregistered">
+                            <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper  hide">
+                                <div class="sj-ribbon sj-course-ribbon "><span class="sj-ribbon-text sj-course-ribbon-text">
+
+                                    </span></div>
+                            </div>
+                            <div class="coursebox-image"><img src="https://anthropic.skilljar.com/static/skilljar-monorepo/statics/dist/img/transparent.d89746888da2.gif" data-src="https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/1gy5y0etiszxh/promo-image.1777497160.png" aria-hidden="true"></div>
+                            <div class="coursebox-text" role="heading" aria-level="2">
+                                AI Fluency for Small Businesses
+                            </div>
+                            <div class="coursebox-text-description" role="paragraph">
+                                This course empowers small businesses to develop AI fluency in order to increase organizational impact and efficiency while staying true to their mission and values.
+                            </div>
+                            <div class="storefront-price"><span> </span></div>
+                            <div class="course-time coursebox-callout"><span></span></div>
+                            <div class="coursebox-tags"></div>
+                        </a></div>
+                </div>
+                <div id="catalog-stubs">
+
+
+
+                    <a href="https://anthropic.skilljar.com/" class="coursebox-container lesson theme-color-border-hover theme-no-hover" data-type="-l" data-tags="" data-oid="">
+                        <div class="coursebox-image">
+                            <div class="coursebox-image-inner-wrapper">
+                                <i class="icon-video"></i>
+                            </div>
+                        </div>
+
+                        <div class="coursebox-text" role="heading" aria-level="2"></div>
+
+                        <div class="coursebox-text-description" role="paragraph">
+                            <span class="sj-text-part-of"><span>Part of: </span></span><span class="coursebox-text-description-target"></span>
+                        </div>
+
+                        <div class="storefront-price"><span></span></div>
+                    </a>
+
+
+
+
+                    <a href="https://anthropic.skilljar.com/" title="" class="search-only coursebox-container course theme-color-border-hover theme-no-hover" data-oid="" data-coid="" data-course="" data-course-status="" data-type="-c" data-tags="">
+
+                        <div class="sj-ribbon-wrapper sj-course-ribbon-wrapper">
+                            <div class="sj-ribbon sj-course-ribbon">
+                                <span class="sj-ribbon-text sj-course-ribbon-text"></span>
+                            </div>
+                        </div>
+
+                        <div class="coursebox-image">
+                            <img src="https://anthropic.skilljar.com/" data-src="" aria-hidden="true">
+                        </div>
+
+                        <div class="coursebox-text" role="heading" aria-level="2"></div>
+
+                        <div class="coursebox-text-description" role="paragraph"></div>
+
+                        <div class="storefront-price"><span></span></div>
+
+                        <div class="course-time coursebox-callout"><span></span></div>
+
+
+                        <div class="coursebox-tags"></div>
+
+                    </a>
+
+
+
+
+                    <a href="https://anthropic.skilljar.com/" title="" class="coursebox-container course sj-course-series sj-path theme-color-border-hover theme-no-hover search-only" data-type="-x" data-tags="" data-order="" data-oid="" data-path-oid="" data-course-series="" data-path="" data-status="">
+
+                        <div class="sj-ribbon-wrapper">
+                            <div class="sj-ribbon">
+                                <span class="sj-ribbon-text"></span>
+                            </div>
+                        </div>
+
+                        <div class="coursebox-image">
+                            <img src="https://anthropic.skilljar.com/" data-src="" aria-hidden="true">
+                        </div>
+
+                        <div class="coursebox-text" role="heading" aria-level="2"></div>
+
+                        <div class="coursebox-text-description" role="paragraph"></div>
+
+                        <div class="storefront-price"><span></span></div>
+
+                        <div class="course-time coursebox-callout"><span></span></div>
+
+
+                        <div class="coursebox-tags"></div>
+
+                    </a>
+
+
+                </div>
+            </div>
+
+        </div>
+
+        <div id="lpLeftNavBackground"></div>
+
+
+
+
+
+
+
+
+
+
+        <div id="sj-custom-footer" role="contentinfo">
+            <div class="b-faq-list">
+                <div class="page-wrapper">
+                    <h2 class="h3">Data and Privacy</h2>
+
+                    <div class="block-content">
+                        <div class="faqs-container">
+
+                            <div id="faq-container-1" class="faq-container">
+                                <input id="faq-1" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-1" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        What is Skilljar and why am I logging into it?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-1" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="faq-container-2" class="faq-container">
+                                <input id="faq-2" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-2" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        What information does Skilljar collect about my learning activity?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-2" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to <a href="https://www.skilljar.com/privacy" target="_blank">Skilljar's Privacy Policy</a>.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="faq-container-3" class="faq-container">
+                                <input id="faq-3" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-3" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        How is my Skilljar data different from my Anthropic account data?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-3" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="faq-container-4" class="faq-container">
+                                <input id="faq-4" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-4" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        Is Skilljar secure? Where is my data stored?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-4" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="faq-container-5" class="faq-container">
+                                <input id="faq-5" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-5" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        How do I delete my learning activity or account?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-5" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>To request deletion of your learning data or account, email <a href="mailto:academy-support@anthropic.com">academy-support@anthropic.com</a>. Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="faq-container-6" class="faq-container">
+                                <input id="faq-6" class="faq-input hidden-field" name="open-faqs" type="checkbox"><span class="custom checkbox"></span>
+
+                                <label for="faq-6" class="faq-label s:grid s:grid-12">
+                                    <div class="faq-title h4 s:col-start-1 s:col-span-10">
+                                        Do I need an Anthropic account to access the learning content?
+                                    </div>
+                                    <span class="faq-icon s:col-start-11 s:col-span-2">
+                                        <svg class="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        <svg class="icon-less" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                <article id="faq-content-6" class="faq-content s:grid s:grid-12">
+                                    <div class="faq-post s:col-start-1 s:col-span-10 text-b2">
+                                        <p>No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer HTML matching the actual website structure -->
+            <div class="footer_contain u-container-full">
+
+                <div class="footer_bottom_wrap">
+                    <div class="footer_bottom_contain">
+                        <div class="footer_bottom_text">© <span data-year="true">2025</span> Anthropic PBC</div>
+                        <ul role="list" class="footer_bottom_list">
+                            <li class="footer_bottom_item">
+                                <a href="https://www.youtube.com/@anthropic-ai" target="_blank" class="footer_bottom_link_wrap w-inline-block">
+                                    <div class="u-icon-32">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none">
+                                            <path d="M29.2184 9.4375C28.9596 8.06299 27.7263 7.06201 26.2951 6.74951C24.1533 6.3125 20.1896 6 15.901 6C11.615 6 7.58782 6.3125 5.44354 6.74951C4.01486 7.06201 2.77905 7.99951 2.52021 9.4375C2.25884 11 2 13.1875 2 16C2 18.8125 2.25884 21 2.58365 22.5625C2.84502 23.937 4.0783 24.938 5.50698 25.2505C7.78068 25.6875 11.6784 26 15.967 26C20.2556 26 24.1533 25.6875 26.427 25.2505C27.8557 24.938 29.089 24.0005 29.3504 22.5625C29.6092 21 29.934 18.749 30 16C29.868 13.1875 29.5432 11 29.2184 9.4375ZM12.3941 20.375V11.625L20.319 16L12.3941 20.375Z" fill="currentColor"></path>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="footer_bottom_item">
+                                <a aria-label="Visit our LinkedIn page" rel="noopener noreferrer" href="https://www.linkedin.com/company/anthropicresearch" target="_blank" class="footer_bottom_link_wrap w-inline-block">
+                                    <div class="u-icon-32">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none">
+                                            <path d="M25.8182 4H6.18182C4.97636 4 4 4.97636 4 6.18182V25.8182C4 27.0236 4.97636 28 6.18182 28H25.8182C27.0236 28 28 27.0236 28 25.8182V6.18182C28 4.97636 27.0236 4 25.8182 4ZM11.5862 23.6364H8.368V13.2815H11.5862V23.6364ZM9.94436 11.8011C8.90691 11.8011 8.068 10.96 8.068 9.92473C8.068 8.88945 8.908 8.04945 9.94436 8.04945C10.9785 8.04945 11.8196 8.89055 11.8196 9.92473C11.8196 10.96 10.9785 11.8011 9.94436 11.8011ZM23.6407 23.6364H20.4247V18.6007C20.4247 17.3996 20.4029 15.8549 18.7524 15.8549C17.0778 15.8549 16.8204 17.1629 16.8204 18.5135V23.6364H13.6044V13.2815H16.6916V14.6964H16.7353C17.1651 13.8825 18.2145 13.024 19.78 13.024C23.0385 13.024 23.6407 15.1687 23.6407 17.9571V23.6364Z" fill="currentColor"></path>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="footer_bottom_item">
+                                <a aria-label="Visit our X (formerly Twitter) profile" rel="noopener noreferrer" href="https://x.com/AnthropicAI" target="_blank" class="footer_bottom_link_wrap w-inline-block">
+                                    <div class="u-icon-32">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none">
+                                            <path d="M28 28L18.6145 14.0124L18.6305 14.0255L27.0929 4H24.265L17.3713 12.16L11.8968 4H4.48021L13.2425 17.0593L13.2414 17.0582L4 28H6.82792L14.4921 18.9215L20.5834 28H28ZM10.7763 6.18182L23.9449 25.8182H21.7039L8.52468 6.18182H10.7763Z" fill="currentColor"></path>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div id="course_completion_code">
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
