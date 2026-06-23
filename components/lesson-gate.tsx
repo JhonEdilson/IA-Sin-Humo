@@ -5,8 +5,6 @@ import { Lock } from "lucide-react";
 import { type Lesson, getNextLesson, getPreviousLesson, lessons } from "@/lib/curriculum";
 import { type TocEntry } from "@/lib/toc";
 import { getLessonStatus, useProgress } from "@/lib/progress";
-import { useSubscriber } from "@/lib/subscriber";
-import { EmailGate } from "@/components/email-gate";
 import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonToc } from "@/components/lesson-toc";
 import { Button } from "@/components/ui/button";
@@ -21,9 +19,8 @@ export function LessonGate({
   children: React.ReactNode;
 }) {
   const { completed, isLoaded, markCompleted } = useProgress();
-  const { email, isLoaded: subscriberLoaded, setSubscriberEmail } = useSubscriber();
 
-  if (!isLoaded || !subscriberLoaded) return null;
+  if (!isLoaded) return null;
 
   const status = getLessonStatus(lesson, completed);
 
@@ -138,11 +135,7 @@ export function LessonGate({
 
           {!isCompleted && (
             <div className="mt-10 border-t border-border pt-6">
-              {lesson.order === 1 && !email ? (
-                <EmailGate onSuccess={(submittedEmail) => setSubscriberEmail(submittedEmail)} />
-              ) : email ? (
-                <LessonQuiz lesson={lesson} email={email} onPass={() => markCompleted(lesson.slug)} />
-              ) : null}
+              <LessonQuiz lesson={lesson} onPass={() => markCompleted(lesson.slug)} />
             </div>
           )}
 

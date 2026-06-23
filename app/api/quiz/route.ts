@@ -1,3 +1,5 @@
+// v2: requiere Supabase. En v1 el quiz califica client-side (components/lesson-quiz.tsx) y
+// este endpoint queda dormido. Reactivar al volver el gating + registro de intentos.
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";

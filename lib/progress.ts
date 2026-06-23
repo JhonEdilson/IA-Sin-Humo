@@ -24,22 +24,13 @@ function writeCompleted(slugs: string[]) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slugs));
 }
 
-// ponytail: TEMP — desbloqueo global para revisión visual de las lecciones.
-// Poner en false (o quitar este flag y el if de abajo) antes de lanzar para restaurar el gating por quiz.
-const UNLOCK_ALL = true;
-
 /**
- * Estado: L1 siempre desbloqueada. Lección N requiere que N-1 esté completada.
- * "completed" tiene prioridad sobre "unlocked" para la misma lección.
+ * v1 (curso abierto): todas las lecciones desbloqueadas. "completed" se conserva para
+ * la barra de progreso y el check. El gating por quiz vuelve en v2 con Supabase.
  */
 export function getLessonStatus(lesson: Lesson, completed: string[]): LessonStatus {
   if (completed.includes(lesson.slug)) return "completed";
-  if (UNLOCK_ALL) return "unlocked";
-  if (lesson.order === 1) return "unlocked";
-
-  const previous = lessons.find((l) => l.order === lesson.order - 1);
-  const previousCompleted = previous ? completed.includes(previous.slug) : true;
-  return previousCompleted ? "unlocked" : "locked";
+  return "unlocked";
 }
 
 /**

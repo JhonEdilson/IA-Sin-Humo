@@ -27,7 +27,9 @@ export function Syllabus() {
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Syllabus
           </h2>
-          <p className="mt-1.5 text-muted-foreground">Tu ruta de aprendizaje curada.</p>
+          <p className="mt-1.5 text-muted-foreground">
+            Tu ruta de aprendizaje curada. Hazlas en orden, cada una se apoya en la anterior.
+          </p>
         </div>
         <div className="flex gap-2">
           <button

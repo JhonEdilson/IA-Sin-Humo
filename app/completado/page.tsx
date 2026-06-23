@@ -6,6 +6,7 @@ import { Award, Check, Copy } from "lucide-react";
 import { lessons } from "@/lib/curriculum";
 import { Button } from "@/components/ui/button";
 import { HandIcon } from "@/components/hand-icon";
+import { SubscribeBox } from "@/components/subscribe-box";
 
 const SHARE_TEXT = `Acabo de terminar "IA sin humo" 🎓
 
@@ -64,6 +65,10 @@ export default function CompletadoPage() {
           <Copy className="h-4 w-4" />
           {copied ? "¡Copiado!" : "Copiar texto"}
         </Button>
+      </div>
+
+      <div className="mt-8 w-full text-left">
+        <SubscribeBox />
       </div>
 
       <Button asChild variant="outline" className="mt-8">

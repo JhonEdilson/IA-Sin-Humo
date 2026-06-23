@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, PartyPopper, XCircle } from "lucide-react";
-import { type Lesson } from "@/lib/curriculum";
+import { QUIZ_PASS_THRESHOLD, type Lesson } from "@/lib/curriculum";
 import { Button } from "@/components/ui/button";
 
 type QuizResult = {
@@ -14,48 +14,40 @@ type QuizResult = {
 
 export function LessonQuiz({
   lesson,
-  email,
   onPass,
 }: {
   lesson: Lesson;
-  email: string;
   onPass: () => void;
 }) {
   const [answers, setAnswers] = useState<(number | null)[]>(lesson.quiz.map(() => null));
   const [results, setResults] = useState<QuizResult[] | null>(null);
   const [score, setScore] = useState(0);
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
 
   const allAnswered = answers.every((answer) => answer !== null);
 
-  async function handleSubmit() {
-    setStatus("loading");
+  // v1: calificación 100% client-side. lesson.quiz ya trae correctIndex + explanation;
+  // sin red, sin email. El registro/gating server-side vuelve en v2 con Supabase.
+  function handleSubmit() {
+    const graded = lesson.quiz.map((question, i) => ({
+      questionId: question.id,
+      correct: answers[i] === question.correctIndex,
+      correctIndex: question.correctIndex,
+      explanation: question.explanation,
+    }));
+    const nextScore = graded.filter((r) => r.correct).length / graded.length;
 
-    const response = await fetch("/api/quiz", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, lessonSlug: lesson.slug, answers }),
-    });
+    setResults(graded);
+    setScore(nextScore);
 
-    if (!response.ok) {
-      setStatus("error");
-      return;
-    }
-
-    const data = await response.json();
-    setResults(data.results);
-    setScore(data.score);
-    setStatus("idle");
-
-    if (data.passed) onPass();
+    if (nextScore >= QUIZ_PASS_THRESHOLD) onPass();
   }
 
   return (
     <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="font-display text-lg font-semibold">Comprobemos lo que aprendiste</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        {lesson.quiz.length} preguntas · necesitas 70% para desbloquear la siguiente lección · puedes
-        reintentar las veces que quieras.
+        {lesson.quiz.length} preguntas · con 70% das la lección por vista · puedes reintentar las
+        veces que quieras.
       </p>
 
       <div className="mt-6 flex flex-col gap-6">
@@ -111,21 +103,13 @@ export function LessonQuiz({
         })}
       </div>
 
-      {status === "error" && (
-        <p className="mt-4 text-sm text-destructive">Algo salió mal. Intenta de nuevo en un momento.</p>
-      )}
-
-      {results && score >= 0.7 ? (
+      {results && score >= QUIZ_PASS_THRESHOLD ? (
         <p className="mt-6 flex items-center gap-2 text-sm font-medium text-green-700">
-          <PartyPopper className="h-4 w-4" /> ¡Pasaste! Acabas de desbloquear la siguiente lección.
+          <PartyPopper className="h-4 w-4" /> ¡Pasaste! Ya puedes seguir con la siguiente lección.
         </p>
       ) : (
-        <Button
-          className="mt-6"
-          disabled={!allAnswered || status === "loading"}
-          onClick={handleSubmit}
-        >
-          {status === "loading" ? "Calificando..." : results ? "Reintentar" : "Calificar"}
+        <Button className="mt-6" disabled={!allAnswered} onClick={handleSubmit}>
+          {results ? "Reintentar" : "Calificar"}
         </Button>
       )}
     </div>

@@ -1,3 +1,5 @@
+// v2: requiere Supabase. En v1 la captura va por Formspree (components/subscribe-box.tsx) y
+// este endpoint queda dormido. Reactivar al migrar la captura de vuelta a Supabase.
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
