@@ -16,6 +16,12 @@ const QuizSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  // v1: sin Supabase configurado este endpoint no opera. Devolver 410 evita que sea
+  // un 500-generator público reachable. Reactivar en v2 al volver el gating.
+  if (!process.env.SUPABASE_URL) {
+    return NextResponse.json({ error: "No disponible." }, { status: 410 });
+  }
+
   if (!rateLimit(`quiz:${clientIp(request)}`, 10, 60_000)) {
     return NextResponse.json({ error: "Demasiados intentos. Espera un momento." }, { status: 429 });
   }

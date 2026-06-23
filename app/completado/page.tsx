@@ -10,7 +10,7 @@ import { SubscribeBox } from "@/components/subscribe-box";
 
 const SHARE_TEXT = `Acabo de terminar "IA sin humo" 🎓
 
-3 lecciones cortas para entender de verdad qué es la IA, cómo hablarle con resultados, y qué herramienta usar (y cuál NO) en mi negocio. Sin jerga técnica.
+4 lecciones cortas para entender de verdad qué es la IA, cómo hablarle con resultados, qué herramienta usar (y cuál NO), y cuándo basta una automatización vs. un agente. Sin jerga técnica.
 
 Si tienes una PYME y la IA te suena más a moda que a herramienta útil, te lo recomiendo.`;
 

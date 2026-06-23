@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { lessons } from "@/lib/curriculum";
 import { CourseCard } from "@/components/course-card";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function EstiloPage() {
+  // Guía visual interna: excluida del deploy público (404 en producción, viva en dev).
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <main className="relative isolate mx-auto w-full max-w-5xl flex-1 px-6 py-20">
       <div className="landing-aura" aria-hidden />
@@ -116,7 +120,7 @@ export default function EstiloPage() {
           </li>
         </ul>
         <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
-          Tres estados: completada (pill con check + acento), desbloqueada (pill "Empezar"), bloqueada
+          Tres estados: completada (pill con check + acento), desbloqueada (pill &quot;Empezar&quot;), bloqueada
           (atenuada + candado). El banner es hoy un ícono sobre gradiente; en Fase 3 pasa a ilustración.
         </p>
       </Section>
@@ -127,7 +131,7 @@ export default function EstiloPage() {
           className="lesson-section"
           style={{ "--lesson-accent": lessons[0].accent } as React.CSSProperties}
         >
-          <h3 className="font-display text-xl font-semibold">¿Por qué inventa?: la IA no "sabe", predice</h3>
+          <h3 className="font-display text-xl font-semibold">¿Por qué inventa?: la IA no &quot;sabe&quot;, predice</h3>
           <p className="mt-3 text-foreground/90">
             Cada <code>## </code> de una lección se envuelve en una card con borde, sombra y una barra
             de acento a la izquierda del título. Así las secciones combinan con las cards de curso.

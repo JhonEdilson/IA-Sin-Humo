@@ -17,6 +17,12 @@ const SubscribeSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  // v1: la captura va por Formspree (components/subscribe-box.tsx). Sin Supabase este
+  // endpoint no opera; devolver 410 evita un 500-generator público. Reactivar en v2.
+  if (!process.env.SUPABASE_URL) {
+    return NextResponse.json({ error: "No disponible." }, { status: 410 });
+  }
+
   if (!rateLimit(`subscribe:${clientIp(request)}`, 5, 60_000)) {
     return NextResponse.json({ error: "Demasiados intentos. Espera un momento." }, { status: 429 });
   }

@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    rules: {
+      // Patrón intencional de hidratación cliente (leer localStorage al montar) y
+      // timers de animación. La regla nueva los sobre-marca; quedan como warn.
+      // Refactor opcional a useSyncExternalStore (no bloquea deploy).
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
 ]);
 
 export default eslintConfig;

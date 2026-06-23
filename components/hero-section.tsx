@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -49,8 +49,12 @@ export function HeroSection() {
   const [dims, setDims] = useState({ w: 0, h: 0, bx: 0, by: 0 });
   const containerRef = useRef<HTMLElement>(null);
   const btnRef = useRef<HTMLAnchorElement>(null);
+  // Accesibilidad/performance: sin animación si el usuario la reduce; y solo corre
+  // el loop idle mientras el hero está en viewport (no quema main thread al scrollear).
+  const reduce = useReducedMotion();
+  const inView = useInView(containerRef, { amount: 0.1 });
 
-  useEffect(() => setFlies(makeFlies(32)), []);
+  useEffect(() => setFlies(makeFlies(reduce ? 0 : 32)), [reduce]);
 
   useEffect(() => {
     if (!attract) {
@@ -120,12 +124,16 @@ export function HeroSection() {
               animate={
                 attract
                   ? { x: dims.bx - baseX, y: dims.by - baseY, scale: 0.6, opacity: 1 }
-                  : { x: [0, f.dx, 0], y: [0, f.dy, 0], opacity: [0.3, 1, 0.3] }
+                  : inView
+                    ? { x: [0, f.dx, 0], y: [0, f.dy, 0], opacity: [0.3, 1, 0.3] }
+                    : { x: 0, y: 0, opacity: 0.3 }
               }
               transition={
                 attract
                   ? { type: "spring", stiffness: 55, damping: 13 }
-                  : { duration: f.dur, repeat: Infinity, ease: "easeInOut", delay: f.delay }
+                  : inView
+                    ? { duration: f.dur, repeat: Infinity, ease: "easeInOut", delay: f.delay }
+                    : { duration: 0.3 }
               }
             />
           );

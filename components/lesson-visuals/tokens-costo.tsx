@@ -4,8 +4,6 @@ import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Coins } from "lucide-react";
 
-const ACCENT = "rgb(var(--lesson-accent))";
-
 // "presentación" se parte en dos para mostrar que el token ≈ pedazo, no siempre palabra entera.
 const TOKENS = ["Hazme", "una", "present", "ación", "del", "sistema", "solar"];
 
