@@ -41,7 +41,7 @@ export const lessons: Lesson[] = [
         ],
         correctIndex: 1,
         explanation:
-          "Como con un taxi: no te importa si es un Uber, un taxi normal o una moto — te importa llegar a tu destino. El modelo es el vehículo, el resultado es el destino.",
+          "Como con un taxi: no te importa si es un Uber, un taxi normal o una moto. Te importa llegar a tu destino. El modelo es el vehículo, el resultado es el destino.",
       },
       {
         id: "q2",
@@ -60,7 +60,7 @@ export const lessons: Lesson[] = [
         question: "¿Por qué cada mensaje que le mandas a una IA tiene un costo, aunque sea pequeño?",
         options: [
           "Porque cobra por minuto, como una llamada",
-          "Porque cada palabra (token) que entra y sale se paga — mensajes largos y repetidos cuestan más",
+          "Porque cada palabra (token) que entra y sale se paga. Mensajes largos y repetidos cuestan más",
           "Solo cuesta si subes una imagen",
         ],
         correctIndex: 1,
@@ -104,12 +104,12 @@ export const lessons: Lesson[] = [
         question: "\"Escríbeme un mensaje para un cliente\" vs. \"Escríbeme un mensaje para Don Carlos, que canceló su cita de hoy por lluvia y quiere reprogramar para el sábado\". ¿Cuál es la diferencia clave?",
         options: [
           "La segunda es más larga, nada más",
-          "La segunda le da Contexto real del negocio — sin eso, la IA solo puede adivinar",
+          "La segunda le da Contexto real del negocio. Sin eso, la IA solo puede adivinar",
           "Ninguna, la IA responde igual en ambos casos",
         ],
         correctIndex: 1,
         explanation:
-          "Contexto is king. Sin contexto, la IA \"estudia para el examen a ciegas\". Con contexto, tiene el acordeón con los datos reales de tu negocio — la respuesta es específica, no genérica.",
+          "Contexto is king. Sin contexto, la IA \"estudia para el examen a ciegas\". Con contexto, tiene el acordeón con los datos reales de tu negocio. La respuesta es específica, no genérica.",
       },
       {
         id: "q3",
@@ -148,7 +148,7 @@ export const lessons: Lesson[] = [
         question: "Imagina tu negocio como una tubería con un atasco cerca del inicio. ¿Qué pasa si metes más agua (más marketing, más anuncios) sin destapar el atasco?",
         options: [
           "El negocio crece proporcionalmente",
-          "El agua se desborda antes del atasco — el problema empeora, no se resuelve",
+          "El agua se desborda antes del atasco. El problema empeora, no se resuelve",
           "No pasa nada, el atasco se destapa solo con presión",
         ],
         correctIndex: 1,
@@ -184,7 +184,7 @@ export const lessons: Lesson[] = [
         question: "La \"Pregunta de Oro\" de este curso es: \"Si mañana llegaran 500 clientes nuevos, ¿qué sería lo primero que se rompería?\". ¿Para qué sirve hacerte esta pregunta?",
         options: [
           "Para asustarte y no hacer nada",
-          "Para encontrar, de forma honesta, dónde está tu cuello de botella real — ese es tu punto de partida",
+          "Para encontrar, de forma honesta, dónde está tu cuello de botella real. Ese es tu punto de partida",
           "Para calcular cuántos empleados nuevos contratar",
         ],
         correctIndex: 1,
@@ -249,7 +249,7 @@ export const lessons: Lesson[] = [
         ],
         correctIndex: 0,
         explanation:
-          "Reglas claras + respuestas fijas = trabajo ideal para una automatización simple. No necesitas un agente para algo tan predecible — sería matar una mosca a cañonazos.",
+          "Reglas claras + respuestas fijas = trabajo ideal para una automatización simple. No necesitas un agente para algo tan predecible. Sería matar una mosca a cañonazos.",
       },
     ],
   },

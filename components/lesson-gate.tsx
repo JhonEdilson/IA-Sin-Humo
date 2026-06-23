@@ -141,7 +141,7 @@ export function LessonGate({
 
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {previous ? (
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="h-auto whitespace-normal py-2 leading-snug">
                 <Link href={`/leccion/${previous.slug}`}>← {previous.title}</Link>
               </Button>
             ) : (
@@ -150,7 +150,7 @@ export function LessonGate({
 
             {isCompleted &&
               (next ? (
-                <Button asChild>
+                <Button asChild className="h-auto whitespace-normal py-2 leading-snug">
                   <Link href={`/leccion/${next.slug}`}>Siguiente: {next.title} →</Link>
                 </Button>
               ) : (
