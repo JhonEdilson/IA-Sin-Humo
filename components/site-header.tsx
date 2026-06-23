@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NotebookText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -27,11 +28,16 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // El modo translúcido (texto blanco) solo aplica sobre el hero del home. En el resto
+  // de páginas el header arranca sólido para que el nav sea legible sobre el fondo claro.
+  const pathname = usePathname();
+  const solid = scrolled || pathname !== "/";
+
   return (
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-colors duration-300",
-        scrolled
+        solid
           ? "border-b border-border bg-background/90 backdrop-blur"
           : "border-b border-transparent bg-transparent"
       )}
@@ -41,10 +47,10 @@ export function SiteHeader() {
           href="/"
           className={cn(
             "flex items-center gap-2",
-            scrolled ? "text-foreground" : "text-white"
+            solid ? "text-foreground" : "text-white"
           )}
         >
-          <NotebookText className={cn("h-6 w-6", scrolled ? "text-primary" : "text-white")} />
+          <NotebookText className={cn("h-6 w-6", solid ? "text-primary" : "text-white")} />
           <span className="font-display text-xl font-bold tracking-tight">IA sin humo</span>
         </Link>
 
@@ -55,7 +61,7 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 "transition-colors hover:text-primary",
-                scrolled ? "text-muted-foreground" : "text-white/90"
+                solid ? "text-muted-foreground" : "text-white/90"
               )}
             >
               {item.label}
