@@ -2,40 +2,51 @@
 
 import { useEffect, useState } from "react";
 
+// Línea de referencia bajo el header `fixed` (h-16 = 64px) + margen: una sección
+// se considera activa cuando su borde superior cruza esta línea hacia arriba.
+const ACTIVE_LINE = 120;
+
 /**
- * Scroll-spy: observa los `<section id>` del TOC y devuelve el id de la
- * sección actualmente "activa" (la más cercana a la parte superior del viewport).
- *
- * `rootMargin` define una franja angosta cerca del top: una sección se
- * considera activa cuando su borde superior entra en esa franja.
+ * Scroll-spy: devuelve el id de la sección activa según la posición de scroll
+ * de la ventana. Activa = la última sección cuyo borde superior ya pasó la línea
+ * de referencia. Un guard de fin de página garantiza que la última sección
+ * (a menudo corta) se resalte al llegar al final, aunque su top nunca alcance la
+ * línea — el bug que tenía el enfoque por franja del IntersectionObserver.
  */
 export function useActiveSection(ids: string[]): string | null {
   const [activeId, setActiveId] = useState<string | null>(ids[0] ?? null);
+  const idsKey = ids.join("|");
 
   useEffect(() => {
-    if (ids.length === 0) return;
+    const list = idsKey ? idsKey.split("|") : [];
+    if (list.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        if (visible.length === 0) return;
+    const compute = () => {
+      // Fin de página: la última sección es la activa aunque no alcance la línea.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveId(list[list.length - 1]);
+        return;
+      }
 
-        // De las secciones visibles, la activa es la más cercana al top.
-        const topmost = visible.reduce((a, b) =>
-          a.boundingClientRect.top < b.boundingClientRect.top ? a : b
-        );
-        setActiveId(topmost.target.id);
-      },
-      { rootMargin: "-10% 0px -75% 0px", threshold: 0 }
-    );
+      let current = list[0];
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= ACTIVE_LINE) current = id;
+      }
+      setActiveId(current);
+    };
 
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
-  }, [ids]);
+    compute(); // estado inicial al montar
+    window.addEventListener("scroll", compute, { passive: true });
+    window.addEventListener("resize", compute);
+    return () => {
+      window.removeEventListener("scroll", compute);
+      window.removeEventListener("resize", compute);
+    };
+  }, [idsKey]);
 
   return activeId;
 }

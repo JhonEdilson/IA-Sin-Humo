@@ -7,6 +7,24 @@ import { getLessonBySlug, lessons } from "@/lib/curriculum";
 import { LessonGate } from "@/components/lesson-gate";
 import { rehypeLessonSections } from "@/lib/rehype-lesson-sections";
 import { extractToc } from "@/lib/toc";
+import { ChefMesero } from "@/components/lesson-visuals/chef-mesero";
+import { TuberiaFlow } from "@/components/lesson-visuals/tuberia-flow";
+import { AutocompletePrediccion } from "@/components/lesson-visuals/autocomplete-prediccion";
+import { TokensCosto } from "@/components/lesson-visuals/tokens-costo";
+import { FrameworkRctf } from "@/components/lesson-visuals/framework-rctf";
+import { ChecklistAutomatizar } from "@/components/lesson-visuals/checklist-automatizar";
+import { ContextoAcordeon } from "@/components/lesson-visuals/contexto-acordeon";
+
+// Componentes visuales disponibles dentro del MDX de las lecciones (islas cliente).
+const mdxComponents = {
+  ChefMesero,
+  TuberiaFlow,
+  AutocompletePrediccion,
+  TokensCosto,
+  FrameworkRctf,
+  ChecklistAutomatizar,
+  ContextoAcordeon,
+};
 
 export function generateStaticParams() {
   return lessons.map((lesson) => ({ slug: lesson.slug }));
@@ -29,6 +47,7 @@ export default async function LeccionPage({
     <LessonGate lesson={lesson} toc={toc}>
       <MDXRemote
         source={source}
+        components={mdxComponents}
         options={{ mdxOptions: { rehypePlugins: [rehypeSlug, rehypeLessonSections] } }}
       />
     </LessonGate>
