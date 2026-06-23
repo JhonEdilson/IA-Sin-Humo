@@ -11,6 +11,7 @@ const NAV = [
   { label: "Demo", href: "/#demo" },
   { label: "Testimonios", href: "/#testimonios" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Contacto", href: "/#contacto" },
 ];
 
 export function SiteHeader() {
