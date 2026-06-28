@@ -119,7 +119,7 @@ export function HeroSection() {
                 top: `${f.top}%`,
                 width: f.size,
                 height: f.size,
-                boxShadow: `0 0 ${f.size * 1.8}px ${f.size * 0.8}px rgba(251, 191, 36, 0.75)`,
+                boxShadow: `0 0 ${f.size * 2.4}px ${f.size * 1.1}px rgba(251, 191, 36, 0.9)`,
               }}
               animate={
                 attract

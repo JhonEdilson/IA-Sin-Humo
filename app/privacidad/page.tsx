@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Privacidad — IA sin humo",
+  title: "Privacidad — Flare",
 };
 
 export default function PrivacidadPage() {
@@ -14,7 +14,7 @@ export default function PrivacidadPage() {
 
       <div className="prose prose-neutral mt-8 max-w-none prose-headings:font-display prose-headings:font-semibold prose-p:leading-relaxed">
         <p>
-          &quot;IA sin humo&quot; es un curso gratuito. Para guardar tu progreso y
+          &quot;Flare&quot; es un curso gratuito. Para guardar tu progreso y
           desbloquear las siguientes lecciones, te pedimos tu correo electrónico y tu
           consentimiento, conforme a la Ley 1581 de 2012 (Habeas Data) de Colombia.
         </p>
@@ -36,7 +36,7 @@ export default function PrivacidadPage() {
         <h2>¿Con quién compartimos tus datos?</h2>
         <p>
           Con nadie. Tus datos se almacenan en una base de datos privada (Supabase) y
-          solo el equipo de &quot;IA sin humo&quot; tiene acceso.
+          solo el equipo de &quot;Flare&quot; tiene acceso.
         </p>
 
         <h2>¿Cómo eliminar tus datos?</h2>

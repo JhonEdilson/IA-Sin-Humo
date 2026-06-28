@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { HandIcon } from "@/components/hand-icon";
 import { SubscribeBox } from "@/components/subscribe-box";
 
-const SHARE_TEXT = `Acabo de terminar "IA sin humo" 🎓
+const SHARE_TEXT = `Acabo de terminar "Flare" 🎓
 
 4 lecciones cortas para entender de verdad qué es la IA, cómo hablarle con resultados, qué herramienta usar (y cuál NO), y cuándo basta una automatización vs. un agente. Sin jerga técnica.
 
@@ -30,7 +30,7 @@ export default function CompletadoPage() {
       </div>
 
       <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-        Completaste IA sin humo
+        Completaste Flare
       </h1>
       <p className="mt-2 max-w-md text-lg text-muted-foreground">
         Ya tienes el mapa mental, el framework para hablarle a la IA, y el criterio para elegir

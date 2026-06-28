@@ -21,11 +21,11 @@ export function Syllabus() {
     trackRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
 
   return (
-    <section id="syllabus" className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-28">
+    <section id="cursos" className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-28">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Syllabus
+            Cursos
           </h2>
           <p className="mt-1.5 text-muted-foreground">
             Tu ruta de aprendizaje curada. Hazlas en orden, cada una se apoya en la anterior.

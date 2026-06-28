@@ -99,6 +99,19 @@ body {
     radial-gradient(40rem 32rem at 50% 112%, rgb(124 58 237 / 0.07), transparent 60%);
 }
 
+/* Brand mark "Flare": glow ámbar con un latido suave (le da sentido visual al nombre). */
+.flare-mark {
+  filter: drop-shadow(0 0 3px rgb(180 83 9 / 0.5));
+  animation: flare-pulse 2.8s ease-in-out infinite;
+}
+@keyframes flare-pulse {
+  0%, 100% { filter: drop-shadow(0 0 3px rgb(180 83 9 / 0.45)); }
+  50% { filter: drop-shadow(0 0 8px rgb(180 83 9 / 0.85)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flare-mark { animation: none; }
+}
+
 /* ── Rediseño v2 ──────────────────────────────────────────────────── */
 
 /* Scroll suave para los anclas del nav; offset para que la barra sticky no tape. */

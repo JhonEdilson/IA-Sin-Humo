@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, NotebookText, X } from "lucide-react";
+import { Flame, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
-  { label: "Syllabus", href: "/#syllabus" },
+  { label: "Cursos", href: "/#cursos" },
   { label: "Demo", href: "/#demo" },
   { label: "Testimonios", href: "/#testimonios" },
   { label: "FAQ", href: "/#faq" },
@@ -62,8 +62,8 @@ export function SiteHeader() {
               solid ? "text-foreground" : "text-white"
             )}
           >
-            <NotebookText className={cn("h-5 w-5", solid ? "text-primary" : "text-white")} />
-            <span className="font-display text-lg font-bold tracking-tight">IA sin humo</span>
+            <Flame className={cn("flare-mark h-5 w-5", solid ? "text-primary" : "text-white")} />
+            <span className="font-display text-lg font-bold tracking-tight">Flare</span>
           </Link>
 
           <nav className="hidden items-center gap-7 font-pixel text-[1.35rem] md:flex">
@@ -124,14 +124,16 @@ export function SiteHeader() {
           header, `inset-0` cubre el viewport real y el fondo blanco tapa todo. */}
       {menuOpen && (
         <div className="fixed inset-0 z-[60] flex h-[100dvh] w-screen flex-col bg-background md:hidden">
+          {/* Fondo de la landing (aura de blobs) para que el menú no se vea tan plano. */}
+          <div className="landing-aura" aria-hidden />
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2 text-foreground"
             >
-              <NotebookText className="h-5 w-5 text-primary" />
-              <span className="font-display text-lg font-bold tracking-tight">IA sin humo</span>
+              <Flame className="flare-mark h-5 w-5 text-primary" />
+              <span className="font-display text-lg font-bold tracking-tight">Flare</span>
             </Link>
             <button
               type="button"

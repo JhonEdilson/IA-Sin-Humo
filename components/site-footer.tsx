@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { NotebookText, Globe } from "lucide-react";
+import { Flame, Globe } from "lucide-react";
 
 const EXPLORA = [
-  { label: "Todos los cursos", href: "/#syllabus" },
+  { label: "Todos los cursos", href: "/#cursos" },
   { label: "Mentores", href: "#" },
   { label: "Casos de éxito", href: "#" },
 ];
@@ -40,8 +40,8 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 sm:grid-cols-3">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <NotebookText className="h-6 w-6 text-primary" />
-            <span className="font-display text-xl font-bold">IA sin humo</span>
+            <Flame className="flare-mark h-6 w-6 text-primary" />
+            <span className="font-display text-xl font-bold">Flare</span>
           </Link>
           <p className="mt-3 max-w-xs text-sm text-background/70">
             Aprende a usar la IA en tu negocio con guías claras, sin jerga y sin
@@ -84,7 +84,7 @@ export function SiteFooter() {
 
       <div className="border-t border-background/10">
         <p className="mx-auto max-w-6xl px-6 py-4 text-center text-xs text-background/50">
-          © {new Date().getFullYear()} IA sin humo. Radicalmente transparente.
+          © {new Date().getFullYear()} Flare. Radicalmente transparente.
         </p>
       </div>
     </footer>

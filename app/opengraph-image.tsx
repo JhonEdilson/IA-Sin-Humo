@@ -44,7 +44,7 @@ export default function OpengraphImage() {
             color: "#1c1917",
           }}
         >
-          IA sin humo
+          Flare
         </div>
         <div
           style={{
