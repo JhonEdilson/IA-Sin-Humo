@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flame, Menu, X } from "lucide-react";
@@ -124,8 +125,18 @@ export function SiteHeader() {
           header, `inset-0` cubre el viewport real y el fondo blanco tapa todo. */}
       {menuOpen && (
         <div className="fixed inset-0 z-[60] flex h-[100dvh] w-screen flex-col bg-background md:hidden">
-          {/* Fondo de la landing (aura de blobs) para que el menú no se vea tan plano. */}
-          <div className="landing-aura" aria-hidden />
+          {/* Fondo: paisaje pixel de la landing + velo crema para que el texto oscuro sea legible. */}
+          <Image
+            src="/img/hero-bg.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="pixelated -z-10 object-cover"
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_42%,rgba(250,249,245,0.82),rgba(250,249,245,0.55)_60%,rgba(250,249,245,0.35))]"
+            aria-hidden
+          />
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
             <Link
               href="/"

@@ -6,7 +6,7 @@ import { Lock } from "lucide-react";
 import { type Lesson, getNextLesson, getPreviousLesson, lessons } from "@/lib/curriculum";
 import { type TocEntry } from "@/lib/toc";
 import { getLessonStatus, useProgress } from "@/lib/progress";
-import { FlareBurst } from "@/components/flare-burst";
+import { LessonCompleteModal } from "@/components/lesson-complete-modal";
 import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonToc } from "@/components/lesson-toc";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ export function LessonGate({
   // Pager: una sección por pantalla. Índices 0..toc.length-1 = secciones;
   // índice toc.length = paso final (quiz o, si ya está completa, el cierre).
   const [activeIndex, setActiveIndex] = useState(0);
-  const [celebrate, setCelebrate] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const articleRef = useRef<HTMLDivElement>(null);
 
   const onLast = activeIndex >= toc.length;
@@ -79,9 +79,12 @@ export function LessonGate({
   // arranca arriba, no a mitad de pantalla).
   const go = (i: number) => {
     setActiveIndex(i);
-    requestAnimationFrame(() =>
-      articleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    );
+    requestAnimationFrame(() => {
+      // El paso final (quiz/cierre) es corto: arranca arriba de la página, no a
+      // mitad de pantalla. Las secciones sí hacen scroll a su inicio.
+      if (i >= toc.length) window.scrollTo({ top: 0, behavior: "smooth" });
+      else articleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   return (
@@ -189,7 +192,7 @@ export function LessonGate({
                 Sección {activeIndex + 1} de {toc.length}
               </span>
               <Button onClick={() => go(activeIndex + 1)}>
-                {activeIndex === toc.length - 1 ? "Ir a la comprobación →" : "Siguiente →"}
+                {activeIndex === toc.length - 1 ? "Ir al test →" : "Siguiente →"}
               </Button>
             </div>
           )}
@@ -203,7 +206,9 @@ export function LessonGate({
                     lesson={lesson}
                     onPass={() => {
                       markCompleted(lesson.slug);
-                      setCelebrate(true);
+                      setModalOpen(true);
+                      // Sube al inicio para que el cierre quede centrado, no pegado al footer.
+                      window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                   />
                 </div>
@@ -241,7 +246,11 @@ export function LessonGate({
         </div>
       </div>
 
-      <FlareBurst show={celebrate} onDone={() => setCelebrate(false)} />
+      <LessonCompleteModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        next={next ? { title: next.title, slug: next.slug } : undefined}
+      />
     </main>
   );
 }

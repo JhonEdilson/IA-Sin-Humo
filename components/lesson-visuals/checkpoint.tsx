@@ -5,14 +5,19 @@ import { CheckCircle2, HelpCircle, XCircle } from "lucide-react";
 
 /**
  * Chequeo inline: mini-pregunta de opción múltiple con feedback instantáneo.
- * Se autoría dentro del .mdx, p.ej.:
+ *
+ * IMPORTANTE: este pipeline de MDX (next-mdx-remote/rsc) solo pasa atributos de
+ * tipo STRING; los atributos de expresión `{...}` se descartan. Por eso las
+ * opciones van como string separado por " | " y la respuesta como índice string.
+ *
  *   <Checkpoint
  *     question="¿La IA 'sabe' o 'predice'?"
- *     options={["Sabe la respuesta", "Predice la siguiente palabra"]}
- *     answer={1}
+ *     options="Sabe la respuesta | Predice la siguiente palabra"
+ *     answer="1"
  *     explanation="Predice patrones; no consulta una verdad."
  *   />
- * NO gatea el avance (solo el quiz final cuenta). Es para mantener la atención activa.
+ *
+ * NO gatea el avance (solo el quiz final cuenta). Mantiene la atención activa.
  */
 export function Checkpoint({
   question,
@@ -21,12 +26,15 @@ export function Checkpoint({
   explanation,
 }: {
   question: string;
-  options: string[];
-  answer: number;
+  options: string;
+  answer: string;
   explanation?: string;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
   const done = picked !== null;
+
+  const opts = options.split("|").map((o) => o.trim());
+  const answerIndex = Number.parseInt(answer, 10);
 
   return (
     <div
@@ -40,9 +48,9 @@ export function Checkpoint({
       <p className="mt-2 text-[15px] font-medium leading-snug">{question}</p>
 
       <div className="mt-3 flex flex-col gap-2">
-        {options.map((opt, i) => {
+        {opts.map((opt, i) => {
           const isPicked = picked === i;
-          const isAnswer = i === answer;
+          const isAnswer = i === answerIndex;
           return (
             <button
               key={i}
@@ -70,7 +78,7 @@ export function Checkpoint({
       {done && (
         <p className="mt-3 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">
-            {picked === answer ? "Correcto. " : "Casi. "}
+            {picked === answerIndex ? "Correcto. " : "Casi. "}
           </span>
           {explanation}
         </p>

@@ -66,7 +66,7 @@ export function LessonToc({
                 className={itemClass(activeIndex === toc.length)}
                 style={activeIndex === toc.length ? activeStyle : undefined}
               >
-                Comprobación
+                Test
               </button>
             </li>
           )}
