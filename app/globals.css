@@ -112,6 +112,18 @@ body {
   .flare-mark { animation: none; }
 }
 
+/* Entrada de cada sección al avanzar en el pager (micro-interacción). */
+.section-enter {
+  animation: section-in 0.35s ease-out;
+}
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-enter { animation: none; }
+}
+
 /* ── Rediseño v2 ──────────────────────────────────────────────────── */
 
 /* Scroll suave para los anclas del nav; offset para que la barra sticky no tape. */

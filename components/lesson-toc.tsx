@@ -1,14 +1,33 @@
 "use client";
 
 import { type TocEntry } from "@/lib/toc";
-import { scrollToSection, useActiveSection } from "@/lib/use-active-section";
 import { cn } from "@/lib/utils";
 
-export function LessonToc({ toc }: { toc: TocEntry[] }) {
-  const ids = toc.map((entry) => entry.id);
-  const activeId = useActiveSection(ids);
-  const activeIndex = Math.max(0, ids.indexOf(activeId ?? ids[0]));
-  const progress = toc.length > 1 ? activeIndex / (toc.length - 1) : 1;
+/**
+ * Índice de la lección. Ya no usa scrollspy: refleja el paso activo del pager
+ * (activeIndex lo controla LessonGate) y al hacer click salta a esa sección.
+ * El paso final (índice = toc.length) es la "Comprobación" (quiz).
+ */
+export function LessonToc({
+  toc,
+  activeIndex,
+  onSelect,
+  hasQuiz,
+}: {
+  toc: TocEntry[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  hasQuiz: boolean;
+}) {
+  const totalSteps = toc.length + (hasQuiz ? 1 : 0);
+  const progress = totalSteps > 1 ? activeIndex / (totalSteps - 1) : 1;
+
+  const itemClass = (active: boolean) =>
+    cn(
+      "block w-full border-l-2 px-4 py-2.5 text-left text-[15px] leading-snug transition-colors",
+      active ? "font-medium" : "border-transparent text-muted-foreground hover:text-foreground"
+    );
+  const activeStyle = { borderColor: "rgb(var(--lesson-accent))", color: "rgb(var(--lesson-accent))" };
 
   return (
     <div>
@@ -19,35 +38,38 @@ export function LessonToc({ toc }: { toc: TocEntry[] }) {
         />
       </div>
       <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        Sección {activeIndex + 1} de {toc.length}
+        Paso {Math.min(activeIndex + 1, totalSteps)} de {totalSteps}
       </p>
 
       <nav aria-label="Secciones de la lección" className="mt-5">
         <ol className="flex flex-col gap-1.5 border-l border-border">
-          {toc.map((entry) => {
-            const isActive = entry.id === activeId;
+          {toc.map((entry, i) => {
+            const isActive = i === activeIndex;
             return (
               <li key={entry.id}>
                 <button
                   type="button"
-                  onClick={() => scrollToSection(entry.id)}
-                  className={cn(
-                    "block w-full border-l-2 px-4 py-2.5 text-left text-[15px] leading-snug transition-colors",
-                    isActive
-                      ? "font-medium"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
-                  )}
-                  style={
-                    isActive
-                      ? { borderColor: "rgb(var(--lesson-accent))", color: "rgb(var(--lesson-accent))" }
-                      : undefined
-                  }
+                  onClick={() => onSelect(i)}
+                  className={itemClass(isActive)}
+                  style={isActive ? activeStyle : undefined}
                 >
                   {entry.title}
                 </button>
               </li>
             );
           })}
+          {hasQuiz && (
+            <li>
+              <button
+                type="button"
+                onClick={() => onSelect(toc.length)}
+                className={itemClass(activeIndex === toc.length)}
+                style={activeIndex === toc.length ? activeStyle : undefined}
+              >
+                Comprobación
+              </button>
+            </li>
+          )}
         </ol>
       </nav>
     </div>

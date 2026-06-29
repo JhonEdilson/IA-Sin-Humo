@@ -14,6 +14,7 @@ import { TokensCosto } from "@/components/lesson-visuals/tokens-costo";
 import { FrameworkRctf } from "@/components/lesson-visuals/framework-rctf";
 import { ChecklistAutomatizar } from "@/components/lesson-visuals/checklist-automatizar";
 import { ContextoAcordeon } from "@/components/lesson-visuals/contexto-acordeon";
+import { Checkpoint } from "@/components/lesson-visuals/checkpoint";
 
 // Componentes visuales disponibles dentro del MDX de las lecciones (islas cliente).
 const mdxComponents = {
@@ -24,6 +25,7 @@ const mdxComponents = {
   FrameworkRctf,
   ChecklistAutomatizar,
   ContextoAcordeon,
+  Checkpoint,
 };
 
 export function generateStaticParams() {

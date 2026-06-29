@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { type Lesson, getNextLesson, getPreviousLesson, lessons } from "@/lib/curriculum";
 import { type TocEntry } from "@/lib/toc";
 import { getLessonStatus, useProgress } from "@/lib/progress";
+import { FlareBurst } from "@/components/flare-burst";
 import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonToc } from "@/components/lesson-toc";
 import { Button } from "@/components/ui/button";
@@ -19,6 +21,32 @@ export function LessonGate({
   children: React.ReactNode;
 }) {
   const { completed, isLoaded, markCompleted } = useProgress();
+
+  // Pager: una sección por pantalla. Índices 0..toc.length-1 = secciones;
+  // índice toc.length = paso final (quiz o, si ya está completa, el cierre).
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [celebrate, setCelebrate] = useState(false);
+  const articleRef = useRef<HTMLDivElement>(null);
+
+  const onLast = activeIndex >= toc.length;
+
+  // Muestra solo la sección activa. children es un prop estable (MDX renderizado
+  // en server), así que React no re-renderiza esos nodos al cambiar activeIndex:
+  // togglear display imperativamente es seguro aquí.
+  // ponytail: DOM toggle de secciones pre-envueltas; subir a compile por-sección si se necesita transición por elemento.
+  useEffect(() => {
+    const sections = articleRef.current?.querySelectorAll<HTMLElement>(".lesson-section");
+    if (!sections) return;
+    sections.forEach((el, i) => {
+      const show = i === activeIndex;
+      el.style.display = show ? "" : "none";
+      if (show) {
+        el.classList.remove("section-enter");
+        void el.offsetWidth; // reinicia la animación de entrada
+        el.classList.add("section-enter");
+      }
+    });
+  }, [activeIndex, isLoaded]);
 
   if (!isLoaded) return null;
 
@@ -47,6 +75,15 @@ export function LessonGate({
   const isCompleted = status === "completed";
   const courseProgress = (completed.length / lessons.length) * 100;
 
+  // Cambia de paso y lleva el scroll al inicio del contenido (la nueva sección
+  // arranca arriba, no a mitad de pantalla).
+  const go = (i: number) => {
+    setActiveIndex(i);
+    requestAnimationFrame(() =>
+      articleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
+  };
+
   return (
     <main
       className="mx-auto w-full max-w-6xl flex-1 px-6 py-16"
@@ -63,7 +100,7 @@ export function LessonGate({
         {/* Sidebar de progreso + TOC (solo escritorio, sticky durante el scroll) */}
         <aside className="hidden lg:block">
           <div className="sticky top-8 flex flex-col gap-6">
-            <LessonToc toc={toc} />
+            <LessonToc toc={toc} activeIndex={activeIndex} onSelect={go} hasQuiz={!isCompleted} />
 
             {/* Progreso del curso + navegación entre lecciones */}
             <div className="border-t border-border pt-5">
@@ -125,42 +162,86 @@ export function LessonGate({
               Contenido de la lección
             </summary>
             <div className="mt-4">
-              <LessonToc toc={toc} />
+              <LessonToc toc={toc} activeIndex={activeIndex} onSelect={go} hasQuiz={!isCompleted} />
             </div>
           </details>
 
-          <article className="prose prose-neutral prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-semibold prose-p:leading-relaxed prose-p:text-foreground/90 prose-li:text-foreground/90 prose-strong:text-foreground prose-blockquote:border-primary">
+          <article
+            ref={articleRef}
+            className={`prose prose-neutral prose-lg mt-8 max-w-none scroll-mt-24 prose-headings:font-display prose-headings:font-semibold prose-p:leading-relaxed prose-p:text-foreground/90 prose-li:text-foreground/90 prose-strong:text-foreground prose-blockquote:border-primary ${
+              onLast ? "hidden" : ""
+            }`}
+          >
             {children}
           </article>
 
-          {!isCompleted && (
-            <div className="mt-10 border-t border-border pt-6">
-              <LessonQuiz lesson={lesson} onPass={() => markCompleted(lesson.slug)} />
+          {/* Controles del pager (mientras se recorren las secciones) */}
+          {!onLast && (
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-6">
+              <Button
+                variant="outline"
+                disabled={activeIndex === 0}
+                onClick={() => go(activeIndex - 1)}
+              >
+                ← Anterior
+              </Button>
+              <span className="text-sm text-muted-foreground">
+                Sección {activeIndex + 1} de {toc.length}
+              </span>
+              <Button onClick={() => go(activeIndex + 1)}>
+                {activeIndex === toc.length - 1 ? "Ir a la comprobación →" : "Siguiente →"}
+              </Button>
             </div>
           )}
 
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            {previous ? (
-              <Button asChild variant="outline" className="h-auto whitespace-normal py-2 leading-snug">
-                <Link href={`/leccion/${previous.slug}`}>← {previous.title}</Link>
-              </Button>
-            ) : (
-              <span />
-            )}
-
-            {isCompleted &&
-              (next ? (
-                <Button asChild className="h-auto whitespace-normal py-2 leading-snug">
-                  <Link href={`/leccion/${next.slug}`}>Siguiente: {next.title} →</Link>
-                </Button>
+          {/* Paso final: quiz (si falta) o cierre (si ya está completa) */}
+          {onLast && (
+            <>
+              {!isCompleted ? (
+                <div className="border-t border-border pt-6">
+                  <LessonQuiz
+                    lesson={lesson}
+                    onPass={() => {
+                      markCompleted(lesson.slug);
+                      setCelebrate(true);
+                    }}
+                  />
+                </div>
               ) : (
-                <Button asChild>
-                  <Link href="/completado">Ver mi resultado →</Link>
+                <div className="rounded-xl border border-border bg-card p-6">
+                  <h2 className="font-display text-lg font-semibold">Lección completada</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Ya diste esta lección por vista. Sigue con la siguiente o repásala cuando quieras.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <Button
+                  variant="outline"
+                  className="h-auto whitespace-normal py-2 leading-snug"
+                  onClick={() => go(toc.length - 1)}
+                >
+                  ← Volver a las secciones
                 </Button>
-              ))}
-          </div>
+
+                {isCompleted &&
+                  (next ? (
+                    <Button asChild className="h-auto whitespace-normal py-2 leading-snug">
+                      <Link href={`/leccion/${next.slug}`}>Siguiente: {next.title} →</Link>
+                    </Button>
+                  ) : (
+                    <Button asChild>
+                      <Link href="/completado">Ver mi resultado →</Link>
+                    </Button>
+                  ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
+
+      <FlareBurst show={celebrate} onDone={() => setCelebrate(false)} />
     </main>
   );
 }
