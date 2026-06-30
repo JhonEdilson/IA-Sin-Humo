@@ -35,9 +35,9 @@ export const lessons: Lesson[] = [
         id: "q1",
         question: "Tu primo te dice: \"esa empresa usa GPT-4, la otra usa Claude, esa sí es mejor\". ¿Qué deberías preguntarte primero?",
         options: [
-          "Cuál modelo es más nuevo o más famoso",
+          "Cuál de los dos modelos es más nuevo o suena más famoso en las noticias",
           "Si el resultado final le sirve a tu negocio, sin importar qué modelo hay detrás",
-          "Cuál modelo tiene más parámetros",
+          "Cuál modelo es más grande o potente por dentro, en datos técnicos",
         ],
         correctIndex: 1,
         explanation:
@@ -47,9 +47,9 @@ export const lessons: Lesson[] = [
         id: "q2",
         question: "Le pides a una IA el teléfono de un proveedor y te da uno que no existe, con total seguridad. ¿Cómo se llama esto?",
         options: [
-          "Un error de internet",
+          "Una falla de conexión: la IA se desconectó de internet por un momento",
           "Una alucinación: la IA \"inventa\" una respuesta que suena correcta pero es falsa",
-          "Un virus en el modelo",
+          "Un virus que dañó los datos guardados dentro de la herramienta",
         ],
         correctIndex: 1,
         explanation:
@@ -59,9 +59,9 @@ export const lessons: Lesson[] = [
         id: "q3",
         question: "¿Por qué cada mensaje que le mandas a una IA tiene un costo, aunque sea pequeño?",
         options: [
-          "Porque cobra por minuto, como una llamada",
+          "Porque cobra por el tiempo que la tienes abierta, como una llamada por minuto",
           "Porque cada palabra (token) que entra y sale se paga. Mensajes largos y repetidos cuestan más",
-          "Solo cuesta si subes una imagen",
+          "Porque cobra una tarifa fija cada día, sin importar cuánto la uses",
         ],
         correctIndex: 1,
         explanation:
@@ -71,9 +71,9 @@ export const lessons: Lesson[] = [
         id: "q4",
         question: "Una herramienta de IA promete \"automatizar todo tu negocio\". ¿Cuál es la forma correcta de evaluarla?",
         options: [
-          "Pensarla como una medicina: ¿qué dolor específico alivia, y de verdad lo alivia?",
-          "Comprarla porque suena impresionante en el anuncio",
-          "Evitarla porque toda la IA es exagerada",
+          "Pensarla como una medicina: ¿qué dolor concreto de tu negocio alivia, y de verdad lo alivia?",
+          "Confiar en la demo: si se ve impresionante en el anuncio, seguro sirve para lo tuyo",
+          "Descartarla de entrada: toda la IA que promete mucho es pura exageración",
         ],
         correctIndex: 0,
         explanation:
@@ -103,9 +103,9 @@ export const lessons: Lesson[] = [
         id: "q2",
         question: "\"Escríbeme un mensaje para un cliente\" vs. \"Escríbeme un mensaje para Don Carlos, que canceló su cita de hoy por lluvia y quiere reprogramar para el sábado\". ¿Cuál es la diferencia clave?",
         options: [
-          "La segunda es más larga, nada más",
+          "La segunda solo es más larga; el resultado de la IA sería casi el mismo",
           "La segunda le da Contexto real del negocio. Sin eso, la IA solo puede adivinar",
-          "Ninguna, la IA responde igual en ambos casos",
+          "La primera es mejor: entre más corta la instrucción, más clara para la IA",
         ],
         correctIndex: 1,
         explanation:
@@ -115,9 +115,9 @@ export const lessons: Lesson[] = [
         id: "q3",
         question: "En el framework RCTF, ¿qué resuelve la F (Formato)?",
         options: [
-          "Qué tan formal debe sonar el mensaje",
+          "Qué tan formal o serio debe sonar el tono del mensaje al cliente",
           "En qué estructura quieres la respuesta (lista, tabla, mensaje de WhatsApp, correo, etc.)",
-          "El idioma de la respuesta",
+          "En qué idioma debe responder la IA según el cliente que te escribe",
         ],
         correctIndex: 1,
         explanation:
@@ -147,9 +147,9 @@ export const lessons: Lesson[] = [
         id: "q1",
         question: "Imagina tu negocio como una tubería con un atasco cerca del inicio. ¿Qué pasa si metes más agua (más marketing, más anuncios) sin destapar el atasco?",
         options: [
-          "El negocio crece proporcionalmente",
+          "El negocio crece parejo: más agua siempre significa más resultados",
           "El agua se desborda antes del atasco. El problema empeora, no se resuelve",
-          "No pasa nada, el atasco se destapa solo con presión",
+          "La presión extra termina destapando el atasco solo, sin que hagas nada",
         ],
         correctIndex: 1,
         explanation:
@@ -159,9 +159,9 @@ export const lessons: Lesson[] = [
         id: "q2",
         question: "¿Cuál de estas es una buena señal de que SÍ vale la pena automatizar una tarea con IA?",
         options: [
-          "Es una tarea que haces una sola vez al año",
+          "Es una tarea puntual que haces una sola vez al año, aunque te tome un día",
           "Es repetitiva, consume horas cada semana, y las reglas para hacerla son claras",
-          "Es una tarea creativa que disfrutas hacer tú mismo",
+          "Es una tarea creativa que disfrutas y prefieres seguir haciendo tú mismo",
         ],
         correctIndex: 1,
         explanation:
@@ -171,9 +171,9 @@ export const lessons: Lesson[] = [
         id: "q3",
         question: "Un cliente te pide subir los datos personales (cédula, historial médico) de tus clientes a una herramienta de IA gratuita para \"ordenarlos mejor\". ¿Cuál es la respuesta correcta?",
         options: [
-          "Hacerlo, total es solo para ordenar datos",
-          "Frenar: verificar primero qué pasa con esos datos, dónde se guardan y si la herramienta cumple con privacidad antes de subir nada sensible",
-          "Subir solo la mitad de los datos para \"reducir el riesgo\"",
+          "Hacerlo sin más: total, es solo para ordenar los datos, no para publicarlos",
+          "Frenar: verificar primero dónde se guardan esos datos y si la herramienta cumple con privacidad antes de subir nada sensible",
+          "Subir solo la mitad de los datos sensibles para \"reducir el riesgo\" a la mitad",
         ],
         correctIndex: 1,
         explanation:
@@ -183,9 +183,9 @@ export const lessons: Lesson[] = [
         id: "q4",
         question: "La \"Pregunta de Oro\" de este curso es: \"Si mañana llegaran 500 clientes nuevos, ¿qué sería lo primero que se rompería?\". ¿Para qué sirve hacerte esta pregunta?",
         options: [
-          "Para asustarte y no hacer nada",
+          "Para asustarte con un escenario extremo y que prefieras no cambiar nada",
           "Para encontrar, de forma honesta, dónde está tu cuello de botella real. Ese es tu punto de partida",
-          "Para calcular cuántos empleados nuevos contratar",
+          "Para calcular cuántos empleados nuevos tendrías que contratar este año",
         ],
         correctIndex: 1,
         explanation:
@@ -207,9 +207,9 @@ export const lessons: Lesson[] = [
         id: "q1",
         question: "Le dices a un mesero \"quiero un buen plato de pasta\" y en la cocina deciden la salsa, el punto y el emplatado. ¿A qué se parece eso?",
         options: [
-          "A una automatización: sigue una receta fija paso a paso",
+          "A una automatización: la cocina sigue una receta fija, paso por paso, sin decidir nada",
           "A un agente de IA: le das el resultado que quieres y el restaurante resuelve el cómo",
-          "A un buscador de internet",
+          "A un buscador: la cocina solo te muestra recetas que ya existen para que elijas",
         ],
         correctIndex: 1,
         explanation:
@@ -219,9 +219,9 @@ export const lessons: Lesson[] = [
         id: "q2",
         question: "Tienes una automatización que pasa cada pedido de un formulario a tu Excel. Un día cambias el formulario. ¿Qué pasa?",
         options: [
-          "Se adapta sola al cambio, como una persona",
+          "Se adapta sola al cambio, igual que lo haría una persona atenta",
           "Probablemente se rompe: la automatización es obediente, hace exactamente lo que se programó",
-          "Aprende el nuevo formato y mejora",
+          "Detecta el nuevo formato, aprende de él y mejora con el tiempo",
         ],
         correctIndex: 1,
         explanation:
@@ -231,9 +231,9 @@ export const lessons: Lesson[] = [
         id: "q3",
         question: "Eres un dueño de PYME y nunca has automatizado nada. ¿Por dónde conviene empezar?",
         options: [
-          "Por un agente autónomo que maneje todo el negocio solo",
+          "Por un agente autónomo que maneje todo el negocio por su cuenta",
           "Por una automatización simple y predecible de una tarea repetitiva clara",
-          "Por lo más nuevo y avanzado que salga este mes",
+          "Por lo más nuevo y avanzado que haya salido este mes en el mercado",
         ],
         correctIndex: 1,
         explanation:
@@ -243,9 +243,9 @@ export const lessons: Lesson[] = [
         id: "q4",
         question: "Quieres responder automáticamente las mismas 5 preguntas frecuentes en WhatsApp (horario, precios, ubicación). ¿Qué encaja mejor?",
         options: [
-          "Una automatización: las preguntas y respuestas son fijas y con reglas claras",
-          "Un agente autónomo, porque suena más moderno",
-          "Nada, eso no se puede automatizar",
+          "Una automatización: las preguntas y respuestas son fijas, con reglas claras",
+          "Un agente autónomo, porque suena más moderno y avanzado para el cliente",
+          "Nada de IA: ese tipo de tarea repetitiva no se puede automatizar todavía",
         ],
         correctIndex: 0,
         explanation:

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, HelpCircle, XCircle } from "lucide-react";
+import { shuffle } from "@/lib/shuffle";
 
 /**
  * Chequeo inline: mini-pregunta de opción múltiple con feedback instantáneo.
@@ -30,11 +31,19 @@ export function Checkpoint({
   answer: string;
   explanation?: string;
 }) {
+  const opts = options.split("|").map((o) => o.trim());
+  const answerIndex = Number.parseInt(answer, 10);
+
   const [picked, setPicked] = useState<number | null>(null);
   const done = picked !== null;
 
-  const opts = options.split("|").map((o) => o.trim());
-  const answerIndex = Number.parseInt(answer, 10);
+  // Orden de presentación (índices originales). Identidad en el primer render (SSR-safe),
+  // barajado tras montar para no dejar la correcta siempre en la misma posición.
+  const [order, setOrder] = useState<number[]>(() => opts.map((_, i) => i));
+  useEffect(() => {
+    const n = options.split("|").length;
+    setOrder(shuffle(Array.from({ length: n }, (_, i) => i)));
+  }, [options]);
 
   return (
     <div
@@ -48,7 +57,8 @@ export function Checkpoint({
       <p className="mt-2 text-[15px] font-medium leading-snug">{question}</p>
 
       <div className="mt-3 flex flex-col gap-2">
-        {opts.map((opt, i) => {
+        {order.map((i) => {
+          const opt = opts[i];
           const isPicked = picked === i;
           const isAnswer = i === answerIndex;
           return (

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, PartyPopper, XCircle } from "lucide-react";
 import { QUIZ_PASS_THRESHOLD, type Lesson } from "@/lib/curriculum";
 import { Button } from "@/components/ui/button";
+import { shuffle } from "@/lib/shuffle";
 
 type QuizResult = {
   questionId: string;
@@ -22,6 +23,15 @@ export function LessonQuiz({
   const [answers, setAnswers] = useState<(number | null)[]>(lesson.quiz.map(() => null));
   const [results, setResults] = useState<QuizResult[] | null>(null);
   const [score, setScore] = useState(0);
+
+  // Orden de presentación de las opciones por pregunta (índices originales). Identidad en el
+  // primer render (SSR-safe), barajado tras montar para no dejar la correcta siempre en el medio.
+  const [order, setOrder] = useState<number[][]>(() =>
+    lesson.quiz.map((q) => q.options.map((_, i) => i)),
+  );
+  useEffect(() => {
+    setOrder(lesson.quiz.map((q) => shuffle(q.options.map((_, i) => i))));
+  }, [lesson.slug]);
 
   const allAnswered = answers.every((answer) => answer !== null);
 
@@ -61,7 +71,8 @@ export function LessonQuiz({
               </legend>
 
               <div className="mt-3 flex flex-col gap-2">
-                {question.options.map((option, oIndex) => {
+                {order[qIndex].map((oIndex) => {
+                  const option = question.options[oIndex];
                   const selected = answers[qIndex] === oIndex;
                   const showCorrect = result && oIndex === result.correctIndex;
                   const showIncorrectSelection = result && selected && !result.correct;
