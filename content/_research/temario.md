@@ -92,7 +92,7 @@ una explicación lista para usar. Hoy el curso NO cubre esto. Llena un vacío re
 **Objetivo:** distinguir las dos cosas sin tecnicismos y saber cuál pide tu problema.
 **Columna vertebral:** metáfora **Chef/receta vs. Mesero** de Nate — automatización = seguir una
 receta paso a paso (si te saltas un paso, se rompe); agente = le dices al mesero "quiero un buen
-plato" y él resuelve el cómo. Automatización = obediente; agente = adaptativo. Conecta con taxi (L1)
+plato de pasta" y él resuelve el cómo. Automatización = obediente; agente = adaptativo. Conecta con taxi (L1)
 y chofer contratado (L2). Cierra con: la mayoría de PYMES necesita automatización simple primero, no
 un agente — empezar por lo predecible. (Fuentes: Nate; Drew blog para validación del término.)
 
